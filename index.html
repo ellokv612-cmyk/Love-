@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Quiz ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg,#ffe0eb,#fff0f5);
+  color: #a52a55;
+  text-align: center;
+  padding: 25px 15px;
+}
+.container {
+  background: white;
+  max-width: 450px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 5px 20px #e9a9bf;
+}
+h1 { color: #e84375; }
+input, textarea {
+  width: 90%;
+  padding: 13px;
+  border: 1px solid pink;
+  border-radius: 12px;
+  font-size: 16px;
+  margin: 10px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #e84375;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 20px;
+  font-size: 17px;
+  margin: 8px;
+  cursor: pointer;
+}
+.question { text-align: right; margin: 20px 0; }
+label { display: block; margin: 12px; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>❤️ Love Quiz ❤️</h1>
+  <h3>مستعد تجاوب على أسئلتي يا حبيبي؟ 🥹</h3>
+  <p>جاوب بصراحة ومن قلبك ❤️</p>
+
+  <div id="start">
+    <input id="name" placeholder="اكتب اسمك هنا ❤️">
+    <button onclick="startQuiz()">يلا نبدأ 😍</button>
+  </div>
+
+  <div id="quiz" class="hidden">
+    <h3 id="counter"></h3>
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+    <button onclick="nextQuestion()">التالي ❤️</button>
+  </div>
+
+  <div id="end" class="hidden">
+    <h2>خلصت الأسئلة يا حبيبي! 🥹❤️</h2>
+    <p>شكراً إنك جاوبت على أسئلتي.</p>
+    <h3>أجمل حاجة في يومي هي وجودك فيه ❤️</h3>
+    <p>ربنا يخليك ليا دايماً 💗</p>
+  </div>
+</div>
+
+<script>
+const questions = [
+"إيه أكتر حاجة بتحبها في شخصيتي؟",
+"فاكر أول مرة اتكلمنا فيها؟ كان إحساسك إيه؟",
+"إيه أكتر موقف بينا عمرك ما هتنساه؟",
+"لو أنا زعلانة، إيه أول حاجة هتعملها عشان تصالحني؟",
+"إيه أكتر حاجة بتخليك تفتكرني حتى وأنا مش معاك؟",
+"لو هتوصفني بثلاث كلمات، هتقول إيه؟",
+"إيه أكتر حلم نفسك نحققه سوا؟",
+"إيه الحاجة اللي نفسك أغيرها أو أحسنها في نفسي؟",
+"شايف علاقتنا عاملة إزاي بعد خمس سنين؟",
+"لو عندك رسالة واحدة تقولهالي من قلبك، هتقول إيه؟"
+];
+
+let current = 0;
+let answers = [];
+
+function startQuiz() {
+  if (!document.getElementById("name").value.trim()) {
+    alert("اكتب اسمك الأول يا حبيبي ❤️");
+    return;
+  }
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+  document.getElementById("counter").innerText =
+    "السؤال " + (current + 1) + " من 10";
+  document.getElementById("question").innerText = questions[current];
+  document.getElementById("answers").innerHTML =
+    '<textarea id="answer" rows="4" placeholder="اكتب إجابتك هنا يا حبيبي ❤️"></textarea>';
+}
+
+function nextQuestion() {
+  let answer = document.getElementById("answer").value.trim();
+  if (!answer) {
+    alert("جاوب على السؤال الأول ❤️");
+    return;
+  }
+  answers.push(answer);
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("end").classList.remove("hidden");
+  }
+}
+</script>
+</body>
+</html>
